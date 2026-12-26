@@ -1,6 +1,6 @@
 [package]
 name = "fleet-math-c"
-version = "0.1.0"
+version = "0.2.0"
 description = "C-compatible math primitives for fleet agents"
 license = "MIT"
 repository = "https://github.com/SuperInstance/fleet-math-c"
@@ -10,4 +10,5 @@ rust-version = "1.70"
 
 [lib]
 name = "fleet_math_c"
+crate-type = ["lib", "staticlib", "cdylib"]
 path = "src/lib.rs"
