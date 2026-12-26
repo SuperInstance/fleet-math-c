@@ -192,8 +192,12 @@ pub extern "C" fn fleet_pythagorean48_encode(x: f64, y: f64) -> i32 {
         return 0;
     }
     let angle = y.atan2(x); // [-π, π]
-    // Map to [0, 2π)
-    let angle = if angle < 0.0 { angle + 2.0 * std::f64::consts::PI } else { angle };
+                            // Map to [0, 2π)
+    let angle = if angle < 0.0 {
+        angle + 2.0 * std::f64::consts::PI
+    } else {
+        angle
+    };
     let sector = (angle / (2.0 * std::f64::consts::PI / 48.0)).floor() as i32;
     sector.min(47).max(0)
 }
@@ -261,9 +265,9 @@ mod tests {
 
     #[test]
     fn test_laman_edges_basic() {
-        assert_eq!(fleet_laman_edges(2), 1);  // 2*2-3 = 1
-        assert_eq!(fleet_laman_edges(3), 3);  // 2*3-3 = 3
-        assert_eq!(fleet_laman_edges(4), 5);  // 2*4-3 = 5
+        assert_eq!(fleet_laman_edges(2), 1); // 2*2-3 = 1
+        assert_eq!(fleet_laman_edges(3), 3); // 2*3-3 = 3
+        assert_eq!(fleet_laman_edges(4), 5); // 2*4-3 = 5
         assert_eq!(fleet_laman_edges(10), 17); // 2*10-3 = 17
     }
 
@@ -278,15 +282,15 @@ mod tests {
 
     #[test]
     fn test_is_rigid_true() {
-        assert!(fleet_is_rigid(3, 3));  // exactly Laman
-        assert!(fleet_is_rigid(4, 6));  // over-constrained
-        assert!(fleet_is_rigid(2, 1));  // minimal
+        assert!(fleet_is_rigid(3, 3)); // exactly Laman
+        assert!(fleet_is_rigid(4, 6)); // over-constrained
+        assert!(fleet_is_rigid(2, 1)); // minimal
     }
 
     #[test]
     fn test_is_rigid_false() {
-        assert!(!fleet_is_rigid(3, 2));  // one short
-        assert!(!fleet_is_rigid(4, 4));  // need 5
+        assert!(!fleet_is_rigid(3, 2)); // one short
+        assert!(!fleet_is_rigid(4, 4)); // need 5
         assert!(!fleet_is_rigid(10, 10)); // need 17
     }
 
@@ -316,7 +320,7 @@ mod tests {
     #[test]
     fn test_holonomy_product_one() {
         let _t: [i64; 3] = [2, 3, -6]; // not identity (product = -36)
-        // For multiplicative holonomy with integers, only ±1 factors give product 1.
+                                       // For multiplicative holonomy with integers, only ±1 factors give product 1.
         let t2: [i64; 4] = [1, 1, 1, 1];
         assert!(fleet_holonomy_check(t2.as_ptr(), 4));
     }
